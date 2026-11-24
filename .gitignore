@@ -1,0 +1,21 @@
+# Hasil kompilasi Maven & Java
+target/
+build/
+dist/
+bin/
+out/
+*.class
+*.jar
+
+# Berkas keluaran aplikasi & uji coba
+*.dat
+laporan_*.txt
+laporan_*.csv
+struk_*.txt
+
+# Konfigurasi lokal IDE & OS
+.vscode/
+.idea/
+*.iml
+nbproject/private/
+.DS_Store
