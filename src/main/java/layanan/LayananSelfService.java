@@ -12,10 +12,14 @@ import model.StokKopdes;
 import transaksi.DetailTransaksi;
 import transaksi.TransaksiSelfService;
 
-// Dibantu AI untuk menyusun logika bisnis transaksi self-service berbasis kategori Desil
+// Dibantu AI untuk menyusun logika bisnis transaksi self-service berbasis kategori Desil dengan kode KMP
 public class LayananSelfService {
     private final List<TransaksiSelfService> riwayatTransaksi = new ArrayList<>();
     private int nomorUrut = 1;
+
+    public synchronized void setNomorUrut(int nomorUrut) {
+        this.nomorUrut = Math.max(1, nomorUrut);
+    }
 
     public synchronized TransaksiSelfService buatTransaksiBaru(Kopdes kopdes, String namaPembeli, AturanHarga aturanHarga)
             throws DataTidakValidException {

@@ -1,20 +1,14 @@
-# SIMERAH — Sistem Informasi Mandiri dan Stok Koperasi Merah Putih
+# SIMERAH — Sistem Informasi Koperasi Desa Merah Putih
 
-## 1. Deskripsi
-SIMERAH adalah aplikasi desktop berbasis Java 17 (Swing) dan MySQL yang mengadaptasi konsep layanan mandiri (*self-service*) ritel modern untuk pengelolaan stok dan transaksi pengambilan barang secara mandiri pada unit Koperasi Desa (Kopdes) Merah Putih.
+Aplikasi desktop berbasis Java Swing dan MySQL untuk layanan mandiri (self-service) pangan pada Koperasi Desa Merah Putih, dilengkapi pencarian unit Kopdes terdekat menggunakan formula Haversine, visualisasi peta koordinat 2D, serta perhitungan harga subsidi berbasis kelompok kesejahteraan Desil (DTKS/P3KE).
 
-## 2. Fitur Utama
-- Pencarian unit Kopdes terdekat berdasarkan koordinat lokasi pengguna.
-- Pengecekan ketersediaan stok barang secara *real-time* per unit Kopdes.
-- Simulasi kios *self-service* (keranjang belanja mandiri, perhitungan harga/diskon anggota, dan pemotongan stok otomatis saat *checkout*).
-- Manajemen data master dan ekspor laporan rekap stok/transaksi ke berkas teks dan CSV.
+## Fitur Utama
+1. Kios Self-Service Warga: Pengurutan unit Kopdes terdekat dari titik lokasi warga, visualisasi peta koordinat 2D & tautan OpenStreetMap, perhitungan tarif otomatis berbasis Desil (Desil 1-2 Prioritas, Desil 3-4 Rentan, Desil 5+/Umum), serta pencetakan struk digital berkode KMP-XXXX.
+2. Manajemen Unit Kopdes & Stok (CRUD): Penambahan, pembaruan, dan penghapusan unit Kopdes beserta koordinat GPS serta pembaruan stok inventaris secara langsung ke database MySQL.
+3. Riwayat Transaksi & Ekspor Laporan: Pemantauan riwayat transaksi dari MySQL dan ekspor laporan inventaris stok ke format .CSV maupun .TXT.
 
-## 3. Cara Menjalankan
-*(Akan dilengkapi setelah lapisan basis data dan antarmuka GUI selesai pada Checkpoint 2 dan 3)*
-- Prasyarat: JDK 17, Apache Maven, dan MySQL Server.
-
-## 4. Struktur Paket
-*(Akan dilengkapi secara bertahap sesuai progres Checkpoint 1–4)*
-
-## 5. Atribusi AI
-Pengembangan proyek ini memanfaatkan bantuan AI generatif sebatas pada perancangan struktur awal, penjelasan konsep, pembuatan data uji, dan penelusuran galat. Seluruh bagian kode yang dibantu AI ditandai dengan komentar atribusi tepat di atas kode terkait.
+## Cara Menjalankan
+1. Impor berkas skema_simerah.sql ke MySQL Server.
+2. Pastikan kredensial pada basisdata/KoneksiDB.java sesuai dengan akun MySQL lokal (simerah_user / simerah123).
+3. Jalankan gui.JendelaUtama melalui NetBeans (Shift + F6).
+4. Jalankan pengujian unit JUnit 5 pada pengujian.SimerahTest (Ctrl + F6).
