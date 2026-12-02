@@ -3,7 +3,7 @@ package model;
 import eksepsi.KuotaSubsidiException;
 import java.io.Serializable;
 
-// Dibantu AI untuk merancang kelas induk abstrak Produk guna penerapan polimorfisme
+// Dibantu AI untuk merancang kelas induk abstrak Produk guna penerapan polimorfisme berbasis Desil
 public abstract class Produk implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -19,7 +19,7 @@ public abstract class Produk implements Serializable {
         this.satuan = satuan;
     }
 
-    public abstract double hitungHargaAkhir(int qty, boolean isAnggota) throws KuotaSubsidiException;
+    public abstract double hitungHargaAkhir(int qty, double faktorSubsidi) throws KuotaSubsidiException;
 
     public abstract String getJenisProduk();
 

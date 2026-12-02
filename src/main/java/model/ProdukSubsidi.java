@@ -2,7 +2,7 @@ package model;
 
 import eksepsi.KuotaSubsidiException;
 
-// Dibantu AI untuk mengimplementasikan turunan ProdukSubsidi dengan validasi kuota maksimal
+// Dibantu AI untuk mengimplementasikan turunan ProdukSubsidi dengan perhitungan potongan proporsional Desil
 public class ProdukSubsidi extends Produk {
     private static final long serialVersionUID = 1L;
 
@@ -17,11 +17,13 @@ public class ProdukSubsidi extends Produk {
     }
 
     @Override
-    public double hitungHargaAkhir(int qty, boolean isAnggota) throws KuotaSubsidiException {
+    public double hitungHargaAkhir(int qty, double faktorSubsidi) throws KuotaSubsidiException {
         if (qty > kuotaMaksimal) {
             throw new KuotaSubsidiException(namaProduk, kuotaMaksimal);
         }
-        double hargaBersih = Math.max(0, hargaDasar - potonganSubsidi);
+        double faktorValid = Math.max(0.0, Math.min(1.0, faktorSubsidi));
+        double potonganEfektif = potonganSubsidi * faktorValid;
+        double hargaBersih = Math.max(0, hargaDasar - potonganEfektif);
         return hargaBersih * qty;
     }
 

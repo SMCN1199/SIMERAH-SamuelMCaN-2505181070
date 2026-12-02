@@ -1,56 +1,58 @@
 package model;
 
+import aturan.HargaDesilPrioritas;
+import aturan.HargaDesilRentan;
+import aturan.HargaUmum;
 import eksepsi.KopdesException;
 import java.util.List;
+import layanan.KatalogKopdes;
+import layanan.LayananSelfService;
+import transaksi.TransaksiSelfService;
 
-// Dibantu AI untuk menyusun kelas penguji konsol blok pondasi (eksepsi & model)
+// Dibantu AI untuk menyusun kelas penguji konsol skema tarif berbasis Desil warga
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== UJI BLOK PONDASI SIMERAH (MODEL & EKSEPSI) ===\n");
+        System.out.println(" UJI SKEMA DESIL KOPDES MERAH PUTIH \n");
 
-        // 1. Uji Entitas Kopdes & Perhitungan Jarak Haversine
-        Kopdes kopdesA = new Kopdes("KPD-01", "Kopdes Merah Putih Merdeka",
-                "Jl. Merdeka No. 10, Medan", 3.5912, 98.6775, "08.00 - 17.00");
-        double jarakKm = kopdesA.hitungJarakKe(3.5850, 98.6700);
-        System.out.printf("1. Lokasi: %s | Jarak ke warga: %.2f km%n%n",
-                kopdesA.getNamaKopdes(), jarakKm);
+        KatalogKopdes katalog = new KatalogKopdes();
+        LayananSelfService layanan = new LayananSelfService();
 
-        // 2. Uji Polimorfisme Produk (Tanpa instanceof)
+        Kopdes kopdesPadangBulan = new Kopdes("KPD-02", "Kopdes Merah Putih Padang Bulan",
+                "Jl. Jamin Ginting Km 4, Medan", 3.5585, 98.6532, "08.00 - 18.00");
+        katalog.tambahKopdes(kopdesPadangBulan);
+
         Produk berasSubsidi = new ProdukSubsidi("PRD-01", "Beras SPHP 5kg", 65000, "karung", 2, 10000);
-        Produk minyakReguler = new ProdukReguler("PRD-02", "Minyak Goreng 2L", 36000, "pouch", 5.0);
+        Produk minyakReguler = new ProdukReguler("PRD-02", "Minyak Goreng 2L", 36000, "pouch", 10.0);
 
-        List<Produk> katalog = List.of(berasSubsidi, minyakReguler);
-        System.out.println("2. Uji Polimorfisme Harga (Pembeli: Anggota Koperasi, Qty: 2):");
-        for (Produk p : katalog) {
-            try {
-                double total = p.hitungHargaAkhir(2, true);
-                System.out.printf("   - [%s] %s -> Total: Rp %.0f%n",
-                        p.getJenisProduk(), p.getNamaProduk(), total);
-            } catch (KopdesException e) {
-                System.out.println("   - Gagal: " + e.getMessage());
-            }
-        }
+        StokKopdes stokBeras = new StokKopdes("STK-01", kopdesPadangBulan, berasSubsidi, 30);
+        StokKopdes stokMinyak = new StokKopdes("STK-02", kopdesPadangBulan, minyakReguler, 30);
+        katalog.tambahStok(stokBeras);
+        katalog.tambahStok(stokMinyak);
 
-        // 3. Uji Custom Exception (Kuota Subsidi Terlampaui)
-        System.out.println("\n3. Uji Eksepsi Kuota Subsidi (Beli 3 karung, maks 2):");
         try {
-            berasSubsidi.hitungHargaAkhir(3, true);
-        } catch (KopdesException e) {
-            System.out.println("   - Berhasil ditolak sistem: " + e.getMessage());
-        }
+            // Simulasi 1: Warga Desil 1-2 (Potongan penuh Rp 10.000/karung + diskon 10% reguler)
+            TransaksiSelfService trx1 = layanan.buatTransaksiBaru(kopdesPadangBulan, "Budi Santoso", new HargaDesilPrioritas());
+            layanan.tambahKeKeranjang(trx1, stokBeras, 1);
+            layanan.tambahKeKeranjang(trx1, stokMinyak, 1);
+            layanan.selesaikanCheckout(trx1, katalog);
+            System.out.println(trx1.toRingkasanTeks());
 
-        // 4. Uji StokKopdes & Interface Exportable
-        System.out.println("\n4. Uji StokKopdes & Pengurangan Stok:");
-        StokKopdes stokBeras = new StokKopdes("STK-001", kopdesA, berasSubsidi, 10);
-        System.out.println("   - Awal  : " + stokBeras.toRingkasanTeks());
-        try {
-            stokBeras.kurangiStok(2);
-            System.out.println("   - Sisa  : " + stokBeras.toRingkasanTeks());
-            System.out.println("   - CSV   : " + stokBeras.toCsvRow());
-            // Uji beli melebihi sisa stok (minta 20, sisa 8)
-            stokBeras.kurangiStok(20);
+            // Simulasi 2: Warga Desil 3-4 (Potongan 50% = Rp 5.000/karung + diskon 5% reguler)
+            TransaksiSelfService trx2 = layanan.buatTransaksiBaru(kopdesPadangBulan, "Siti Aminah", new HargaDesilRentan());
+            layanan.tambahKeKeranjang(trx2, stokBeras, 1);
+            layanan.tambahKeKeranjang(trx2, stokMinyak, 1);
+            layanan.selesaikanCheckout(trx2, katalog);
+            System.out.println(trx2.toRingkasanTeks());
+
+            // Simulasi 3: Warga Desil 5+ / Umum (Harga normal penuh)
+            TransaksiSelfService trx3 = layanan.buatTransaksiBaru(kopdesPadangBulan, "Andi Wijaya", new HargaUmum());
+            layanan.tambahKeKeranjang(trx3, stokBeras, 1);
+            layanan.tambahKeKeranjang(trx3, stokMinyak, 1);
+            layanan.selesaikanCheckout(trx3, katalog);
+            System.out.println(trx3.toRingkasanTeks());
+
         } catch (KopdesException e) {
-            System.out.println("   - Berhasil ditolak sistem: " + e.getMessage());
+            System.out.println("Galat: " + e.getMessage());
         }
     }
 }

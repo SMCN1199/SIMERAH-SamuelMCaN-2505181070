@@ -1,22 +1,23 @@
 package model;
 
-// Dibantu AI untuk mengimplementasikan turunan ProdukReguler dengan skema diskon anggota koperasi
+// Dibantu AI untuk mengimplementasikan turunan ProdukReguler dengan keringanan harga kelompok Desil
 public class ProdukReguler extends Produk {
     private static final long serialVersionUID = 1L;
 
-    private final double persenDiskonAnggota;
+    private final double persenKeringananDesil;
 
     public ProdukReguler(String kodeProduk, String namaProduk, double hargaDasar,
-                         String satuan, double persenDiskonAnggota) {
+                         String satuan, double persenKeringananDesil) {
         super(kodeProduk, namaProduk, hargaDasar, satuan);
-        this.persenDiskonAnggota = persenDiskonAnggota;
+        this.persenKeringananDesil = persenKeringananDesil;
     }
 
     @Override
-    public double hitungHargaAkhir(int qty, boolean isAnggota) {
+    public double hitungHargaAkhir(int qty, double faktorSubsidi) {
         double total = hargaDasar * qty;
-        if (isAnggota && persenDiskonAnggota > 0) {
-            total -= total * (persenDiskonAnggota / 100.0);
+        double faktorValid = Math.max(0.0, Math.min(1.0, faktorSubsidi));
+        if (faktorValid > 0 && persenKeringananDesil > 0) {
+            total -= total * ((persenKeringananDesil * faktorValid) / 100.0);
         }
         return total;
     }
@@ -26,5 +27,5 @@ public class ProdukReguler extends Produk {
         return "Reguler";
     }
 
-    public double getPersenDiskonAnggota() { return persenDiskonAnggota; }
+    public double getPersenKeringananDesil() { return persenKeringananDesil; }
 }
