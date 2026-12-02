@@ -22,7 +22,7 @@ public class LayananSelfService {
         if (kopdes == null) {
             throw new DataTidakValidException("Unit Kopdes", "Pilih unit Kopdes terlebih dahulu sebelum belanja.");
         }
-        String kode = String.format("TRX-%04d", nomorUrut++);
+        String kode = String.format("KMP-%04d", nomorUrut++);
         return new TransaksiSelfService(kode, kopdes, namaPembeli, aturanHarga);
     }
 
